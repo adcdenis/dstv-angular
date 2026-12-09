@@ -12,21 +12,36 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button pButton pRipple label="Ativos" icon="pi pi-check-circle"
+                        <button pButton pRipple
                             [class]="filtroSelecionado === 'ativos' ? 'p-button-success border-round-xl' : 'p-button-outlined border-round-xl'"
-                            (click)="filtrarPorNaoVencidos()"></button>
-                        <button pButton pRipple label="3 dias!" icon="pi pi-clock"
-                            [class]="filtroSelecionado === '3dias' ? 'p-button-warning border-round-xl' : 'p-button-outlined border-round-xl'"
-                            (click)="filtrarPorVence3Dias()"></button>
-                        <button pButton pRipple label="10 dias" icon="pi pi-clock"
+                            (click)="filtrarPorNaoVencidos()">
+                            <i class="pi pi-check-circle" pButtonIcon></i>
+                            <span pButtonLabel>Ativos</span>
+                        </button>
+                        <button pButton pRipple
+                            [class]="filtroSelecionado === '3dias' ? 'p-button-warn border-round-xl' : 'p-button-outlined border-round-xl'"
+                            (click)="filtrarPorVence3Dias()">
+                            <i class="pi pi-clock" pButtonIcon></i>
+                            <span pButtonLabel>3 dias!</span>
+                        </button>
+                        <button pButton pRipple
                             [class]="filtroSelecionado === '10dias' ? 'p-button-info border-round-xl' : 'p-button-outlined border-round-xl'"
-                            (click)="filtrarPorVence10Dias()"></button>
-                        <button pButton pRipple label="Vencidos" icon="pi pi-times-circle"
+                            (click)="filtrarPorVence10Dias()">
+                            <i class="pi pi-clock" pButtonIcon></i>
+                            <span pButtonLabel>10 dias</span>
+                        </button>
+                        <button pButton pRipple
                             [class]="filtroSelecionado === 'vencidos' ? 'p-button-danger border-round-xl' : 'p-button-outlined border-round-xl'"
-                            (click)="filtrarPorVencidos()"></button>
-                        <button pButton pRipple label="Todos" icon="pi pi-list"
+                            (click)="filtrarPorVencidos()">
+                            <i class="pi pi-times-circle" pButtonIcon></i>
+                            <span pButtonLabel>Vencidos</span>
+                        </button>
+                        <button pButton pRipple
                             [class]="filtroSelecionado === 'todos' ? 'p-button-secondary border-round-xl' : 'p-button-outlined border-round-xl'"
-                            (click)="mostrarTodos()"></button>
+                            (click)="mostrarTodos()">
+                            <i class="pi pi-list" pButtonIcon></i>
+                            <span pButtonLabel>Todos</span>
+                        </button>
                     </div>
                 </div>
 
@@ -37,7 +52,9 @@
                             <i class="pi pi-search text-500"></i>
                             <input #campoBusca pInputText type="text" (input)="buscarPorNome($any($event.target).value)"
                                 placeholder="Pesquisar por nome, usuário, plano ou servidor..." class="w-full p-3 border-round-xl" />
-                            <button *ngIf="termoBusca" type="button" pButton pRipple icon="pi pi-times" class="p-button-text p-button-secondary" (click)="limparBusca(campoBusca)"></button>
+                            <button *ngIf="termoBusca" type="button" pButton pRipple class="p-button-text p-button-secondary" (click)="limparBusca(campoBusca)">
+                                <i class="pi pi-times" pButtonIcon></i>
+                            </button>
                         </span>
                     </div>
 
@@ -46,30 +63,30 @@
                         [paginator]="true" [rowsPerPageOptions]="[10,20,50]" [showCurrentPageReport]="true"
                         currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords}"
                         [(selection)]="listaClientesSelecionados" selectionMode="multiple" [rowHover]="true" dataKey="id">
-                        <ng-template pTemplate="header">
+                        <ng-template #header>
                             <tr>
                                 <th style="width: 3rem" *ngIf="false">
-                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                    <p-tableheadercheckbox></p-tableheadercheckbox>
                                 </th>
-                                <th pSortableColumn="dataVencimento">Vencimento <p-sortIcon field="dataVencimento">
-                                    </p-sortIcon>
+                                <th pSortableColumn="dataVencimento">Vencimento <p-sorticon field="dataVencimento">
+                                    </p-sorticon>
                                 </th>
-                                <th pSortableColumn="nome">Nome <p-sortIcon field="nome"></p-sortIcon>
+                                <th pSortableColumn="nome">Nome <p-sorticon field="nome"></p-sorticon>
                                 </th>
                                 <th>Status</th>
                                 <th>Alerta
                                 </th>
-                                <th pSortableColumn="plano.nome">Plano <p-sortIcon field="plano.nome"></p-sortIcon>
+                                <th pSortableColumn="plano.nome">Plano <p-sorticon field="plano.nome"></p-sorticon>
                                 </th>
-                                <th pSortableColumn="servidor.nome">Servidor <p-sortIcon field="servidor.nome"></p-sortIcon>
+                                <th pSortableColumn="servidor.nome">Servidor <p-sorticon field="servidor.nome"></p-sorticon>
                                 </th>
                                 <th></th>
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="body" let-cliente>
+                        <ng-template #body let-cliente>
                             <tr>
                                 <td *ngIf="false">
-                                    <p-tableCheckbox [value]="cliente"></p-tableCheckbox>
+                                    <p-tablecheckbox [value]="cliente"></p-tablecheckbox>
                                 </td>
                                 <td (click)="abrirDialogAlterar(cliente)">
                                     <span class="p-column-title">Vencimento</span>
@@ -87,9 +104,11 @@
                                 </td>
                                 <td>
                                     <div class="flex flex-wrap">
-                                        <button pButton pRipple icon="pi pi-whatsapp" pTooltip="Enviar mensagem no WhatsApp" tooltipPosition="top"
+                                        <button pButton pRipple pTooltip="Enviar mensagem no WhatsApp" tooltipPosition="top"
                                             class="p-button-rounded p-button-success mr-2"
-                                            (click)="abrirWhatsApp(cliente)"></button>
+                                            (click)="abrirWhatsApp(cliente)">
+                                            <i class="pi pi-whatsapp" pButtonIcon></i>
+                                        </button>
                                     </div>
                                 </td>
                                 <td (click)="abrirDialogAlterar(cliente)">
@@ -102,14 +121,20 @@
                                 </td>
                                 <td>
                                     <div class="flex">
-                                        <button pButton pRipple icon="pi pi-calendar-plus" pTooltip="Renovar por 30 dias" tooltipPosition="top"
+                                        <button pButton pRipple pTooltip="Renovar por 30 dias" tooltipPosition="top"
                                             class="p-button-rounded p-button-success mr-2"
-                                            (click)="abrirDialogRenovar(cliente)"></button>
-                                        <button pButton pRipple icon="pi pi-trash" pTooltip="Excluir cliente" tooltipPosition="top" class="p-button-rounded p-button-warning mr-2"
-                                            (click)="abrirDialogExcluir(cliente)"></button>
-                                        <button pButton pRipple icon="pi pi-clone" pTooltip="Clonar cliente" tooltipPosition="top"
+                                            (click)="abrirDialogRenovar(cliente)">
+                                            <i class="pi pi-calendar-plus" pButtonIcon></i>
+                                        </button>
+                                        <button pButton pRipple pTooltip="Excluir cliente" tooltipPosition="top" class="p-button-rounded p-button-warn mr-2"
+                                            (click)="abrirDialogExcluir(cliente)">
+                                            <i class="pi pi-trash" pButtonIcon></i>
+                                        </button>
+                                        <button pButton pRipple pTooltip="Clonar cliente" tooltipPosition="top"
                                             class="p-button-rounded"
-                                            (click)="clonar(cliente)"></button>
+                                            (click)="clonar(cliente)">
+                                            <i class="pi pi-clone" pButtonIcon></i>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -118,7 +143,9 @@
                 </div>
             </div>
             <!-- Botão flutuante movido para fora do card para posicionamento correto -->
-            <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-success fab" (click)="novo()"></button>
+            <button pButton pRipple class="p-button-rounded p-button-success fab" (click)="novo()">
+                <i class="pi pi-plus" pButtonIcon></i>
+            </button>
         </ng-container>
 
         <p-dialog [(visible)]="dialogoExcluir" header="Confirmar" [modal]="true" [style]="{width:'450px'}" [breakpoints]="{'960px':'50vw','640px':'90vw'}">
@@ -126,11 +153,17 @@
                 <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
                 <span>Tem certeza que você deseja excluir <b>{{this.cadastroForm.value.nome}}</b>?</span>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não"
-                    (click)="dialogoExcluir = false"></button>
-                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim"
-                    (click)="excluir()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text"
+                    (click)="dialogoExcluir = false">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Não</span>
+                </button>
+                <button pButton pRipple class="p-button-text"
+                    (click)="excluir()">
+                    <i class="pi pi-check" pButtonIcon></i>
+                    <span pButtonLabel>Sim</span>
+                </button>
             </ng-template>
         </p-dialog>
 
@@ -159,24 +192,24 @@
 
                     <div class="field col-12 md:col-6">
                         <label for="telefone" class="font-bold">WhatsApp</label>
-                        <p-inputMask mask="(55) 99-999999999" formControlName="telefone" placeholder="(55) 00-000000000"></p-inputMask>
+                        <p-inputmask mask="(55) 99-999999999" formControlName="telefone" placeholder="(55) 00-000000000"></p-inputmask>
                     </div>
 
                     <div class="field col-12 md:col-6">
                         <label for="dataVencimento" class="font-bold">Vencimento</label>
-                        <p-calendar id="dataVencimento" formControlName="dataVencimento" dateFormat="dd/mm/yy" [showIcon]="true"></p-calendar>
+                        <p-datepicker id="dataVencimento" formControlName="dataVencimento" dateFormat="dd/mm/yy" [showIcon]="true"></p-datepicker>
                     </div>
 
                     <div class="field col-12 md:col-6">
                         <label for="servidor" class="font-bold">Servidor</label>
-                        <p-dropdown id="servidor" [options]="listaServidores" formControlName="servidor"
-                            placeholder="Selecione" optionLabel="nome" [showClear]="true" dataKey="id"></p-dropdown>
+                        <p-select id="servidor" [options]="listaServidores" formControlName="servidor"
+                            placeholder="Selecione" optionLabel="nome" [showClear]="true" dataKey="id"></p-select>
                     </div>
 
                     <div class="field col-12 md:col-6">
                         <label for="plano" class="font-bold">Plano</label>
-                        <p-dropdown id="plano" [options]="listaPlanos" formControlName="plano"
-                            placeholder="Selecione" optionLabel="nome" [showClear]="true" dataKey="id"></p-dropdown>
+                        <p-select id="plano" [options]="listaPlanos" formControlName="plano"
+                            placeholder="Selecione" optionLabel="nome" [showClear]="true" dataKey="id"></p-select>
                     </div>
 
                     <div class="field col-12 md:col-6">
@@ -186,14 +219,20 @@
 
                     <div class="field col-12">
                         <label for="observacao" class="font-bold">Observações</label>
-                        <textarea formControlName="observacao" pInputTextarea [rows]="3" placeholder="Informações adicionais..."></textarea>
+                        <textarea formControlName="observacao" pTextarea [rows]="3" placeholder="Informações adicionais..."></textarea>
                     </div>
                 </div>
             </form>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-secondary" (click)="dialogoCliente = false"></button>
-                <button pButton pRipple label="Salvar Alterações" icon="pi pi-check" class="p-button-primary border-round-lg"
-                    [disabled]="cadastroForm.invalid" (click)="salvarOuAlterar()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text p-button-secondary" (click)="dialogoCliente = false">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Cancelar</span>
+                </button>
+                <button pButton pRipple class="p-button-primary border-round-lg"
+                    [disabled]="cadastroForm.invalid" (click)="salvarOuAlterar()">
+                    <i class="pi pi-check" pButtonIcon></i>
+                    <span pButtonLabel>Salvar Alterações</span>
+                </button>
             </ng-template>
         </p-dialog>
 
@@ -202,15 +241,21 @@
                 <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
                 <span>Tem certeza que quer deletar todos os selecionados?</span>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não"
-                    (click)="dialogoDeleteVarios = false"></button>
-                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim"
-                    (click)="excluirSelecionados()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text"
+                    (click)="dialogoDeleteVarios = false">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Não</span>
+                </button>
+                <button pButton pRipple class="p-button-text"
+                    (click)="excluirSelecionados()">
+                    <i class="pi pi-check" pButtonIcon></i>
+                    <span pButtonLabel>Sim</span>
+                </button>
             </ng-template>
         </p-dialog>
 
-<p-dialog [(visible)]="dialogoRenovar" header="Confirmar Renovação" [modal]="true" [style]="{width:'520px'}" [breakpoints]="{'960px':'60vw','640px':'92vw'}" [baseZIndex]="1000" styleClass="renovacao-dialog">
+        <p-dialog [(visible)]="dialogoRenovar" header="Confirmar Renovação" [modal]="true" [style]="{width:'520px'}" [breakpoints]="{'960px':'60vw','640px':'92vw'}" [baseZIndex]="1000" styleClass="renovacao-dialog">
             <div class="renovacao-content">
                 <div class="renovacao-header">
                     <span class="renovacao-icon pi pi-exclamation-triangle" aria-hidden="true"></span>
@@ -222,9 +267,9 @@
                 <div class="renovacao-form">
                     <label for="dataBaseRenovacao" class="font-bold">Data base da renovacao</label>
                     <div class="renovacao-input">
-                        <p-calendar id="dataBaseRenovacao" [(ngModel)]="dataBaseRenovacao" [ngModelOptions]="{standalone: true}"
+                        <p-datepicker id="dataBaseRenovacao" [(ngModel)]="dataBaseRenovacao" [ngModelOptions]="{standalone: true}"
                             dateFormat="dd/mm/yy" [showIcon]="true" [appendTo]="'body'" [baseZIndex]="3000" panelStyleClass="renovacao-calendar-panel"
-                            (ngModelChange)="atualizarNovaDataVencimento()"></p-calendar>
+                            (ngModelChange)="atualizarNovaDataVencimento()"></p-datepicker>
                         <span class="renovacao-chip">30 dias</span>
                     </div>
                 </div>
@@ -233,11 +278,17 @@
                     <span class="renovacao-result-date">{{novaDataVencimento | date:'dd/MM/yyyy'}}</span>
                 </div>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Nao"
-                    (click)="dialogoRenovar = false"></button>
-                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim"
-                    (click)="confirmarRenovar()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text"
+                    (click)="dialogoRenovar = false">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Nao</span>
+                </button>
+                <button pButton pRipple class="p-button-text"
+                    (click)="confirmarRenovar()">
+                    <i class="pi pi-check" pButtonIcon></i>
+                    <span pButtonLabel>Sim</span>
+                </button>
             </ng-template>
         </p-dialog>
 
@@ -245,14 +296,18 @@
             <div>
                 {{mensagemRenovacao}}
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-danger" label="Cancelar"
-                    (click)="dialogoPosRenovacao = false"></button>
-                <button pButton pRipple icon="pi pi-send" class="p-button-success" label="Enviar confirmação"
-                    (click)="enviarConfirmacaoRenovacao()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-danger"
+                    (click)="dialogoPosRenovacao = false">
+                    <i class="pi pi-times" pButtonIcon></i>
+                    <span pButtonLabel>Cancelar</span>
+                </button>
+                <button pButton pRipple class="p-button-success"
+                    (click)="enviarConfirmacaoRenovacao()">
+                    <i class="pi pi-send" pButtonIcon></i>
+                    <span pButtonLabel>Enviar confirmação</span>
+                </button>
             </ng-template>
         </p-dialog>
     </div>
 </div>
-
-

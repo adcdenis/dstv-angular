@@ -27,15 +27,18 @@
     }
     
     // Correção para sobreposição de dropdowns e calendários
-    .p-dropdown-panel {
+    .p-dropdown-panel,
+    .p-select-overlay {
         z-index: 1000 !important;
     }
-    
-    .p-datepicker {
+
+    .p-datepicker,
+    .p-datepicker-panel {
         z-index: 1000 !important;
     }
-    
-    .p-autocomplete-panel {
+
+    .p-autocomplete-panel,
+    .p-autocomplete-overlay {
         z-index: 1000 !important;
     }
 }

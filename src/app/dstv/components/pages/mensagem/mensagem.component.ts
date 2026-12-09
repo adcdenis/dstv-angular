@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MensagemService } from 'src/app/dstv/service/mensagem.service';
 import { MensagemTemplateI } from 'src/app/dstv/api/dstvInterfaces';
@@ -9,6 +9,7 @@ import { MessageService } from 'primeng/api';
   templateUrl: './mensagem.component.html',
   styleUrls: ['./mensagem.component.scss'],
   providers: [MessageService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MensagemComponent implements OnInit {

@@ -1,5 +1,5 @@
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import { ServidorI } from './../api/dstvInterfaces';
-import { Injectable } from '@angular/core';
 import {
     addDoc,
     collection,
@@ -22,47 +22,56 @@ import { Observable } from 'rxjs';
 export class ServidorFireService {
     private dbServidor: CollectionReference<DocumentData>;
 
-    constructor(private firestore: Firestore) {
+    constructor(private firestore: Firestore, private injector: EnvironmentInjector) {
         this.dbServidor = collection(this.firestore, 'servidor');
     }
 
     getAll() {
-        return collectionData(this.dbServidor, { idField: 'id' }) as Observable<
-            ServidorI[]
-        >;
+        return runInInjectionContext(
+            this.injector,
+            () => collectionData(this.dbServidor, { idField: 'id' }) as Observable<ServidorI[]>
+        );
     }
 
     get(id: string) {
-        const servidorDocumentReference = doc(this.firestore, `servidor/${id}`);
-        return docData(servidorDocumentReference, {
-            idField: 'id',
-        }) as Observable<ServidorI>;
+        return runInInjectionContext(this.injector, () => {
+            const servidorDocumentReference = doc(this.firestore, `servidor/${id}`);
+            return docData(servidorDocumentReference, {
+                idField: 'id',
+            }) as Observable<ServidorI>;
+        });
     }
 
     create(servidor: ServidorI) {
-        return addDoc(this.dbServidor, servidor);
+        return runInInjectionContext(this.injector, () => addDoc(this.dbServidor, servidor));
     }
 
     update(servidor: ServidorI) {
-        const servidorDocumentReference = doc(
-            this.firestore,
-            `servidor/${servidor.id}`
-        );
-        return updateDoc(servidorDocumentReference, { ...servidor });
+        return runInInjectionContext(this.injector, () => {
+            const servidorDocumentReference = doc(
+                this.firestore,
+                `servidor/${servidor.id}`
+            );
+            return updateDoc(servidorDocumentReference, { ...servidor });
+        });
     }
 
     delete(id: string) {
-        const servidorDocumentReference = doc(this.firestore, `servidor/${id}`);
-        return deleteDoc(servidorDocumentReference);
+        return runInInjectionContext(this.injector, () => {
+            const servidorDocumentReference = doc(this.firestore, `servidor/${id}`);
+            return deleteDoc(servidorDocumentReference);
+        });
     }
 
     public deleteMultiple(servidor: DocumentReference<ServidorI>[]) {
-        const batch = writeBatch(this.firestore);
+        return runInInjectionContext(this.injector, () => {
+            const batch = writeBatch(this.firestore);
 
-        servidor.forEach((elem) => {
-            batch.delete(elem);
+            servidor.forEach((elem) => {
+                batch.delete(elem);
+            });
+
+            return batch.commit();
         });
-
-        batch.commit();
     }
 }

@@ -31,12 +31,15 @@
                     <a class="text-primary font-semibold no-underline cursor-pointer hover:underline">Esqueceu a senha?</a>
                 </div>
 
-                <button pButton pRipple label="Entrar no Sistema" icon="pi pi-sign-in"
-                    class="w-full p-3 text-lg font-bold border-round-xl" (click)="verificaLogin()"></button>
+                <button pButton pRipple
+                    class="w-full p-3 text-lg font-bold border-round-xl" (click)="verificaLogin()">
+                    <i class="pi pi-sign-in" pButtonIcon></i>
+                    <span pButtonLabel>Entrar no Sistema</span>
+                </button>
 
                 <div class="text-center mt-4">
                     <p class="text-500 text-sm">
-                        Copyright © CanutoBR 2025 - <span class="font-bold">v{{ version }}</span>
+                        Copyright © CanutoBR 2026 - <span class="font-bold">v{{ version }}</span>
                     </p>
                 </div>
             </div>

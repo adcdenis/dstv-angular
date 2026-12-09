@@ -34,7 +34,7 @@
                         <!-- Filtro por Plano -->
                         <div class="field col-12 md:col-6 lg:col-3">
                             <label for="plano">Plano</label>
-                            <p-dropdown
+                            <p-select
                                 id="plano"
                                 formControlName="plano"
                                 [options]="listaPlanos"
@@ -42,13 +42,13 @@
                                 optionLabel="nome"
                                 [showClear]="true"
                                 (onChange)="aplicarFiltros()">
-                            </p-dropdown>
+                            </p-select>
                         </div>
 
                         <!-- Filtro por Servidor -->
                         <div class="field col-12 md:col-6 lg:col-3">
                             <label for="servidor">Servidor</label>
-                            <p-dropdown
+                            <p-select
                                 id="servidor"
                                 formControlName="servidor"
                                 [options]="listaServidores"
@@ -56,20 +56,20 @@
                                 optionLabel="nome"
                                 [showClear]="true"
                                 (onChange)="aplicarFiltros()">
-                            </p-dropdown>
+                            </p-select>
                         </div>
 
                         <!-- Filtro por Status -->
                         <div class="field col-12 md:col-6 lg:col-3">
                             <label for="status">Status</label>
-                            <p-dropdown
+                            <p-select
                                 id="status"
                                 formControlName="status"
                                 [options]="statusOptions"
                                 optionLabel="label"
                                 optionValue="value"
                                 (onChange)="aplicarFiltros()">
-                            </p-dropdown>
+                            </p-select>
                         </div>
 
                         <!-- Botões de Ação -->
@@ -78,18 +78,18 @@
                                 <button
                                     pButton
                                     pRipple
-                                    label="Limpar Filtros"
-                                    icon="pi pi-filter-slash"
                                     class="p-button-outlined p-button-secondary"
                                     (click)="limparFiltros()">
+                                    <i class="pi pi-filter-slash" pButtonIcon></i>
+                                    <span pButtonLabel>Limpar Filtros</span>
                                 </button>
                                 <button
                                     pButton
                                     pRipple
-                                    label="Gerar Excel"
-                                    icon="pi pi-file-excel"
                                     class="p-button-success"
                                     (click)="gerarExcel()">
+                                    <i class="pi pi-file-excel" pButtonIcon></i>
+                                    <span pButtonLabel>Gerar Excel</span>
                                 </button>
                             </div>
                         </div>
@@ -172,7 +172,7 @@
                     [showCurrentPageReport]="false"
                     currentPageReportTemplate="Mostrando {first} até {last} de {totalRecords} registros">
 
-                    <ng-template pTemplate="header">
+                    <ng-template #header>
                         <tr>
                             <th>Nome</th>
                             <th>Usuário</th>
@@ -183,7 +183,7 @@
                         </tr>
                     </ng-template>
 
-                    <ng-template pTemplate="body" let-cliente>
+                    <ng-template #body let-cliente>
                         <tr>
                             <td>
                                 <span class="p-column-title">Nome</span>
@@ -215,7 +215,7 @@
                         </tr>
                     </ng-template>
 
-                    <ng-template pTemplate="emptymessage">
+                    <ng-template #emptymessage>
                         <tr>
                             <td colspan="6" class="text-center">
                                 Nenhum cliente encontrado com os filtros selecionados.

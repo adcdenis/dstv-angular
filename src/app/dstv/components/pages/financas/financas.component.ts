@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ClienteI, PlanoI, ServidorI } from 'src/app/dstv/api/dstvInterfaces';
 import { ClienteService } from 'src/app/dstv/service/cliente.service';
 import { PlanoService } from 'src/app/dstv/service/plano.service';
@@ -8,6 +8,7 @@ import { ServidorFireService } from 'src/app/dstv/service/servidor-fire.service'
   selector: 'app-financas',
   templateUrl: './financas.component.html',
   styleUrls: ['./financas.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FinancasComponent implements OnInit {

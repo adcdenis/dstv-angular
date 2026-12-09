@@ -1,10 +1,11 @@
-import { OnInit } from '@angular/core';
+import { OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Component } from '@angular/core';
 import { LayoutService } from './service/app.layout.service';
 
 @Component({
     selector: 'app-menu',
     templateUrl: './app.menu.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppMenuComponent implements OnInit {

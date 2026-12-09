@@ -1,5 +1,5 @@
 # Etapa 1: Build da aplicação Angular
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 # Definir o diretório de trabalho
 WORKDIR /app
@@ -11,7 +11,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Instalar Angular CLI globalmente
-RUN npm install -g @angular/cli@19.0.4
+RUN npm install -g @angular/cli@22
 
 # Instalar todas as dependências (produção + desenvolvimento)
 RUN npm install --legacy-peer-deps && npm cache clean --force

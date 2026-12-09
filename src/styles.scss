@@ -5,13 +5,9 @@
 $gutter: 1.5rem; // Increased gutter for better spacing
 @use "assets/layout/styles/layout/layout" as *;
 
-/* PrimeNG */
-@import "../node_modules/primeng/resources/primeng.min.css";
-@import "../node_modules/primeflex/primeflex.css";
-@import "../node_modules/primeicons/primeicons.css";
-
-/* Code Highlight */
-@import "../node_modules/prismjs/themes/prism-coy.css";
+/* PrimeNG / PrimeFlex / PrimeIcons */
+@import "primeflex/primeflex.css";
+@import "primeicons/primeicons.css";
 
 /* Demos */
 @import "assets/dstv/styles/flags/flags.css";
@@ -25,6 +21,91 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--surface-ground);
+}
+
+/* Compatibilidade de utilitários removidos no PrimeNG 22 (mantém visual original) */
+.p-link {
+  text-align: left;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  border-radius: 6px;
+}
+
+.p-error {
+  color: #e24c4c;
+}
+
+.p-input-icon-left,
+.p-input-icon-right {
+  position: relative;
+  display: inline-block;
+}
+
+.p-input-icon-left > i,
+.p-input-icon-left > .pi,
+.p-input-icon-right > i,
+.p-input-icon-right > .pi {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.p-input-icon-left > i:first-of-type,
+.p-input-icon-left > .pi:first-of-type {
+  left: 0.85rem;
+  color: var(--text-color-secondary);
+}
+
+.p-input-icon-left > .p-inputtext,
+.p-input-icon-left > input {
+  padding-left: 2.5rem !important;
+}
+
+.p-input-icon-right > i:first-of-type,
+.p-input-icon-right > .pi:first-of-type {
+  right: 0.85rem;
+  color: var(--text-color-secondary);
+}
+
+.p-input-icon-right > .p-inputtext,
+.p-input-icon-right > input {
+  padding-right: 2.5rem !important;
+}
+
+.p-input-icon-right > button.p-button {
+  position: absolute;
+  right: 2.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.p-fluid {
+  .p-inputtext,
+  .p-input-icon-left,
+  .p-input-icon-right,
+  .p-select,
+  .p-dropdown,
+  .p-datepicker,
+  .p-datepicker-input,
+  .p-inputnumber,
+  .p-inputnumber-input,
+  .p-inputmask,
+  .p-autocomplete,
+  .p-autocomplete-input,
+  .p-password,
+  .p-password-input,
+  textarea {
+    width: 100%;
+  }
 }
 
 /* Modernizing Layout Menu Icons - More Subtle */
@@ -50,7 +131,7 @@ body {
 .layout-menu .menu-export .pi { color: #64748B; }
 
 /* Correção para sobreposição de componentes PrimeNG */
-.p-dropdown-panel, .p-datepicker, .p-autocomplete-panel {
+.p-dropdown-panel, .p-select-overlay, .p-datepicker-panel, .p-autocomplete-panel, .p-autocomplete-overlay {
   z-index: 1100 !important;
   border-radius: 8px !important;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
@@ -93,12 +174,20 @@ body {
   font-weight: 500;
   transition: all 0.2s;
 
+  &.p-button-rounded {
+    border-radius: 2rem;
+  }
+
+  &.p-button-icon-only.p-button-rounded {
+    border-radius: 50%;
+  }
+
   &.p-button-raised {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   }
 }
 
-.p-inputtext, .p-dropdown, .p-multiselect, .p-inputnumber-input, .p-calendar {
+.p-inputtext, .p-dropdown, .p-select, .p-multiselect, .p-inputnumber-input, .p-calendar, .p-datepicker-input {
   border-radius: 8px !important;
   border-color: var(--surface-border);
 
@@ -113,12 +202,30 @@ body {
 }
 
 .p-datatable {
+  .p-column-title {
+    display: none;
+  }
+
   .p-datatable-thead > tr > th {
     background: var(--surface-50);
     color: var(--surface-700);
-    padding: 1rem;
+    padding: 0.85rem 0.75rem;
     font-weight: 600;
     border-bottom: 2px solid var(--surface-border);
+    vertical-align: middle;
+
+    p-sorticon,
+    p-sort-icon {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+
+      svg {
+        width: 0.85rem;
+        height: 0.85rem;
+      }
+    }
   }
 
   .p-datatable-tbody > tr {
@@ -130,6 +237,50 @@ body {
 
     > td {
       border-color: var(--surface-border);
+      vertical-align: middle;
+    }
+  }
+}
+
+.p-paginator {
+  .p-paginator-first,
+  .p-paginator-prev,
+  .p-paginator-next,
+  .p-paginator-last {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .p-datatable {
+    .p-datatable-thead > tr > th,
+    .p-datatable-tfoot > tr > td {
+      display: none !important;
+    }
+
+    .p-datatable-tbody > tr {
+      border-bottom: 1px solid var(--surface-border);
+
+      > td {
+        display: flex;
+        width: 100% !important;
+        align-items: center;
+        justify-content: space-between;
+        border: 0 none;
+
+        .p-column-title {
+          display: block;
+          font-weight: 600;
+          margin-right: 0.75rem;
+        }
+      }
     }
   }
 }

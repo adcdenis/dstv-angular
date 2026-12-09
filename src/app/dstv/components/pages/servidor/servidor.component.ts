@@ -1,6 +1,6 @@
 import { ServidorI } from './../../../api/dstvInterfaces';
 import { ServidorService } from './../../../service/servidor.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Table } from 'primeng/table';
 import { MessageService } from 'primeng/api';
 import { ServidorFireService } from 'src/app/dstv/service/servidor-fire.service';
@@ -11,6 +11,7 @@ import { ClienteService } from 'src/app/dstv/service/cliente.service';
     templateUrl: './servidor.component.html',
     styleUrls: ['./servidor.component.scss'],
     providers: [MessageService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ServidorComponent implements OnInit {

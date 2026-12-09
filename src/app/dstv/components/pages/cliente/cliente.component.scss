@@ -150,6 +150,7 @@
         }
     }
 
+    .p-button-warn,
     .p-button-warning {
         background-color: var(--orange-500) !important;
         border-color: var(--orange-500) !important;
@@ -271,7 +272,8 @@
     align-items: center;
 }
 
-.renovacao-input ::ng-deep .p-calendar {
+.renovacao-input ::ng-deep .p-calendar,
+.renovacao-input ::ng-deep .p-datepicker {
     width: 100%;
 }
 

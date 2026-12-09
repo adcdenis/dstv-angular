@@ -23,24 +23,24 @@
                     [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true"
                     currentPageReportTemplate="Mostrando {first} até {last} de {totalRecords} registros"
                     [(selection)]="listaServidoresSelecionados" selectionMode="multiple" [rowHover]="true" dataKey="id">
-                <ng-template pTemplate="header">
+                <ng-template #header>
                     <tr>
                         <th style="width: 3rem">
-                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                            <p-tableheadercheckbox></p-tableheadercheckbox>
                         </th>
-                        <th pSortableColumn="id" *ngIf="false">Id <p-sortIcon field="id"></p-sortIcon>
+                        <th pSortableColumn="id" *ngIf="false">Id <p-sorticon field="id"></p-sorticon>
                         </th>
-                        <th pSortableColumn="nome">Nome <p-sortIcon field="nome"></p-sortIcon>
+                        <th pSortableColumn="nome">Nome <p-sorticon field="nome"></p-sorticon>
                         </th>
-                        <th pSortableColumn="nrClientes" style="width: 150px; min-width: 150px;">Clientes <p-sortIcon field="nrClientes"></p-sortIcon>
+                        <th pSortableColumn="nrClientes" style="width: 150px; min-width: 150px;">Clientes <p-sorticon field="nrClientes"></p-sorticon>
                         </th>
                         <th></th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-servidor>
+                <ng-template #body let-servidor>
                     <tr class="cursor-pointer">
                         <td>
-                            <p-tableCheckbox [value]="servidor"></p-tableCheckbox>
+                            <p-tablecheckbox [value]="servidor"></p-tablecheckbox>
                         </td>
                         <td *ngIf="false"><span class="p-column-title">Id</span>
                             {{servidor.id}}
@@ -55,7 +55,7 @@
                         </td>
                         <td>
                             <div class="flex">
-                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="abrirDialogExcluirSelecionados()"></button>
+                                <button pButton pRipple class="p-button-rounded p-button-warn" (click)="abrirDialogExcluirSelecionados()"><i class="pi pi-trash" pButtonIcon></i></button>
                             </div>
                         </td>
                     </tr>
@@ -64,7 +64,7 @@
             </div>
         </div>
         <!-- Botão flutuante movido para fora do card para posicionamento correto -->
-        <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-success fab" (click)="novo()"></button>
+        <button pButton pRipple class="p-button-rounded p-button-success fab" (click)="novo()"><i class="pi pi-plus" pButtonIcon></i></button>
 
 
         <p-dialog [(visible)]="dialogoServidor" [style]="{width: '450px'}" [breakpoints]="{'960px':'75vw','640px':'100vw'}" [header]="servidorSelecionado.id ? 'Editar Servidor' : 'Novo Servidor'" [modal]="true" class="p-fluid">
@@ -79,12 +79,12 @@
                 </div>
                 <div class="field col-12">
                     <label for="valorCredito" class="font-bold text-900">Custo por Crédito</label>
-                    <p-inputNumber id="valorCredito" [(ngModel)]="servidorSelecionado.valorCredito" mode="currency" currency="BRL" locale="pt-BR" [minFractionDigits]="2" placeholder="R$ 0,00"></p-inputNumber>
+                    <p-inputnumber id="valorCredito" [(ngModel)]="servidorSelecionado.valorCredito" mode="currency" currency="BRL" locale="pt-BR" [minFractionDigits]="2" placeholder="R$ 0,00"></p-inputnumber>
                 </div>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-secondary" (click)="dialogoServidor = false"></button>
-                <button pButton pRipple label="Salvar Servidor" icon="pi pi-check" class="p-button-primary border-round-lg" (click)="salvarOuAlterar()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text p-button-secondary" (click)="dialogoServidor = false"><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>Cancelar</span></button>
+                <button pButton pRipple class="p-button-primary border-round-lg" (click)="salvarOuAlterar()"><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Salvar Servidor</span></button>
             </ng-template>
         </p-dialog>
 
@@ -94,9 +94,9 @@
                 <span *ngIf="listaServidoresSelecionados.length === 1">Tem certeza que você deseja excluir o servidor selecionado?</span>
                 <span *ngIf="listaServidoresSelecionados.length > 1">Tem certeza que você deseja excluir os <b>{{listaServidoresSelecionados.length}}</b> servidores selecionados? Todos serão excluídos.</span>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não" (click)="dialogoExcluirSelecionados = false"></button>
-                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim" (click)="excluirSelecionados()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text" (click)="dialogoExcluirSelecionados = false"><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>Não</span></button>
+                <button pButton pRipple class="p-button-text" (click)="excluirSelecionados()"><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Sim</span></button>
             </ng-template>
         </p-dialog>
     </div>

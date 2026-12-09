@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ClienteI, PlanoI, ServidorI, HistoricoRenovacaoI } from 'src/app/dstv/api/dstvInterfaces';
 import { ClienteService } from 'src/app/dstv/service/cliente.service';
 import { PlanoService } from 'src/app/dstv/service/plano.service';
@@ -9,6 +9,7 @@ import { HistoricoRenovacaoService } from 'src/app/dstv/service/historico-renova
   selector: 'app-lucro-mensal',
   templateUrl: './lucro-mensal.component.html',
   styleUrls: ['./lucro-mensal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class LucroMensalComponent implements OnInit {

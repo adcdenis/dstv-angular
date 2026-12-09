@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { DatePipe } from '@angular/common';
@@ -16,6 +16,7 @@ import * as XLSX from 'xlsx';
     templateUrl: './relatorios.component.html',
     styleUrls: ['./relatorios.component.scss'],
     providers: [MessageService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RelatoriosComponent implements OnInit {

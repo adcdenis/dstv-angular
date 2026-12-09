@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { forkJoin, take } from 'rxjs';
 import { ClienteService } from 'src/app/dstv/service/cliente.service';
@@ -9,6 +9,7 @@ import * as FileSaver from 'file-saver';
 @Component({
     templateUrl: './export.component.html',
     providers: [MessageService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExportComponent {

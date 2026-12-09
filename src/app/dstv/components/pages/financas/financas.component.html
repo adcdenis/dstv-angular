@@ -9,14 +9,19 @@
                 </div>
             </div>
 
-            <p-tabView styleClass="p-4">
-                <!-- Aba 1: Lucro Mensal -->
-                <p-tabPanel header="Lucro Mensal" leftIcon="pi pi-chart-bar">
-                    <app-lucro-mensal></app-lucro-mensal>
-                </p-tabPanel>
+            <p-tabs value="0" class="p-4 block">
+                <p-tablist>
+                    <p-tab value="0"><i class="pi pi-chart-bar mr-2"></i>Lucro Mensal</p-tab>
+                    <p-tab value="1"><i class="pi pi-dollar mr-2"></i>Lucro Previsto (Mês Atual)</p-tab>
+                </p-tablist>
+                <p-tabpanels>
+                    <!-- Aba 1: Lucro Mensal -->
+                    <p-tabpanel value="0">
+                        <app-lucro-mensal></app-lucro-mensal>
+                    </p-tabpanel>
 
-                <!-- Aba 2: Lucro Previsto (Mês Atual) -->
-                <p-tabPanel header="Lucro Previsto (Mês Atual)" leftIcon="pi pi-dollar">
+                    <!-- Aba 2: Lucro Previsto (Mês Atual) -->
+                    <p-tabpanel value="1">
                     <div class="grid">
                         <!-- Chart Section -->
                         <div class="col-12 lg:col-8">
@@ -72,8 +77,9 @@
                             </div>
                         </div>
                     </div>
-                </p-tabPanel>
-            </p-tabView>
+                    </p-tabpanel>
+                </p-tabpanels>
+            </p-tabs>
         </div>
     </div>
 </div>

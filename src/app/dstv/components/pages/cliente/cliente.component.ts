@@ -1,8 +1,9 @@
 import { map } from 'rxjs';
 import { PlanoService } from './../../../service/plano.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MessageService, PrimeNGConfig } from 'primeng/api';
+import { MessageService } from 'primeng/api';
+import { PrimeNG } from 'primeng/config';
 import { Table } from 'primeng/table';
 import { ClienteI, PlanoI, ServidorI } from 'src/app/dstv/api/dstvInterfaces';
 import { ClienteService } from 'src/app/dstv/service/cliente.service';
@@ -18,6 +19,7 @@ import { HistoricoRenovacaoI } from 'src/app/dstv/api/dstvInterfaces';
     templateUrl: './cliente.component.html',
     styleUrls: ['./cliente.component.scss'],
     providers: [MessageService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ClienteComponent implements OnInit {
@@ -69,7 +71,7 @@ export class ClienteComponent implements OnInit {
         private servidorService: ServidorFireService,
         private messageService: MessageService,
         private formBuilder: FormBuilder,
-        private config: PrimeNGConfig,
+        private config: PrimeNG,
         private mensagemService: MensagemService,
         private historicoRenovacaoService: HistoricoRenovacaoService
     ) {}

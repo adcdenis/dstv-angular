@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import {
     addDoc,
     collection,
@@ -9,49 +9,56 @@ import {
     docData,
     DocumentData,
     Firestore,
-    updateDoc} from '@angular/fire/firestore';
+    updateDoc
+} from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { PlanoI } from '../api/dstvInterfaces';
 
-
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class PlanoService {
 
     private dbPlano: CollectionReference<DocumentData>;
 
-    constructor(private firestore: Firestore) {
+    constructor(private firestore: Firestore, private injector: EnvironmentInjector) {
         this.dbPlano = collection(this.firestore, 'plano');
     }
 
     getAll() {
-        return collectionData(this.dbPlano, { idField: 'id' }) as Observable<
-            PlanoI[]
-        >;
+        return runInInjectionContext(
+            this.injector,
+            () => collectionData(this.dbPlano, { idField: 'id' }) as Observable<PlanoI[]>
+        );
     }
 
     get(id: string) {
-        const planoDocumentReference = doc(this.firestore, `plano/${id}`);
-        return docData(planoDocumentReference, {
-            idField: 'id',
-        }) as Observable<PlanoI>;
+        return runInInjectionContext(this.injector, () => {
+            const planoDocumentReference = doc(this.firestore, `plano/${id}`);
+            return docData(planoDocumentReference, {
+                idField: 'id',
+            }) as Observable<PlanoI>;
+        });
     }
 
     create(plano: PlanoI) {
-        return addDoc(this.dbPlano, plano);
+        return runInInjectionContext(this.injector, () => addDoc(this.dbPlano, plano));
     }
 
     update(plano: PlanoI) {
-        const planoDocumentReference = doc(
-            this.firestore,
-            `plano/${plano.id}`
-        );
-        return updateDoc(planoDocumentReference, { ...plano });
+        return runInInjectionContext(this.injector, () => {
+            const planoDocumentReference = doc(
+                this.firestore,
+                `plano/${plano.id}`
+            );
+            return updateDoc(planoDocumentReference, { ...plano });
+        });
     }
 
     delete(id: string) {
-        const planoDocumentReference = doc(this.firestore, `plano/${id}`);
-        return deleteDoc(planoDocumentReference);
+        return runInInjectionContext(this.injector, () => {
+            const planoDocumentReference = doc(this.firestore, `plano/${id}`);
+            return deleteDoc(planoDocumentReference);
+        });
     }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { Table } from 'primeng/table';
@@ -14,6 +14,7 @@ import { take } from 'rxjs/operators';
     templateUrl: './historico-renovacoes.component.html',
     styleUrls: ['./historico-renovacoes.component.scss'],
     providers: [MessageService, ConfirmationService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HistoricoRenovacoesComponent implements OnInit {

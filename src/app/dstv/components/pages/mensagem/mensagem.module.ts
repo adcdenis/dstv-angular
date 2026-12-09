@@ -6,9 +6,9 @@ import { MensagemComponent } from './mensagem.component';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { TextareaModule } from 'primeng/textarea';
 import { CheckboxModule } from 'primeng/checkbox';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
 
@@ -22,9 +22,9 @@ import { DividerModule } from 'primeng/divider';
     TableModule,
     ButtonModule,
     InputTextModule,
-    InputTextareaModule,
+    TextareaModule,
     CheckboxModule,
-    DropdownModule,
+    SelectModule,
     ToastModule,
     DividerModule
   ]

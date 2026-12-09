@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
 import { PlanoI } from 'src/app/dstv/api/dstvInterfaces';
@@ -10,6 +10,7 @@ import { ClienteService } from 'src/app/dstv/service/cliente.service';
     templateUrl: './plano.component.html',
     styleUrls: ['./plano.component.scss'],
     providers: [MessageService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlanoComponent implements OnInit {

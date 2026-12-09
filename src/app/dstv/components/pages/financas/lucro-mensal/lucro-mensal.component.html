@@ -7,7 +7,7 @@
             <div class="card mb-4" style="position: relative; z-index: 1;">
                 <div class="flex align-items-center gap-3">
                     <label for="anoSelect" class="text-900 font-medium">Ano:</label>
-                    <p-dropdown 
+                    <p-select 
                         id="anoSelect" 
                         [options]="anosDisponiveis" 
                         [(ngModel)]="anoSelecionado"
@@ -15,7 +15,7 @@
                         placeholder="Selecione o ano"
                         class="w-12rem"
                         appendTo="body">
-                    </p-dropdown>
+                    </p-select>
                     <span class="text-600 text-sm">Selecione o ano para visualizar o lucro mensal</span>
                 </div>
             </div>

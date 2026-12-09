@@ -23,26 +23,26 @@
                     [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true"
                     currentPageReportTemplate="Mostrando {first} até {last} de {totalRecords} registros"
                     [(selection)]="listaPlanosSelecionados" selectionMode="multiple" [rowHover]="true" dataKey="id">
-                <ng-template pTemplate="header">
+                <ng-template #header>
                     <tr>
                         <th style="width: 3rem">
-                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                            <p-tableheadercheckbox></p-tableheadercheckbox>
                         </th>
-                        <th pSortableColumn="id" *ngIf="false">Id <p-sortIcon field="id"></p-sortIcon>
+                        <th pSortableColumn="id" *ngIf="false">Id <p-sorticon field="id"></p-sorticon>
                         </th>
-                        <th pSortableColumn="nome">Nome <p-sortIcon field="nome"></p-sortIcon>
+                        <th pSortableColumn="nome">Nome <p-sorticon field="nome"></p-sorticon>
                         </th>
-                        <th pSortableColumn="valor">Valor <p-sortIcon field="nome"></p-sortIcon>
+                        <th pSortableColumn="valor">Valor <p-sorticon field="nome"></p-sorticon>
                         </th>
-                        <th pSortableColumn="nrClientes" style="width: 150px; min-width: 150px;">Clientes <p-sortIcon field="nrClientes"></p-sortIcon>
+                        <th pSortableColumn="nrClientes" style="width: 150px; min-width: 150px;">Clientes <p-sorticon field="nrClientes"></p-sorticon>
                         </th>
                         <th></th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-plano>
+                <ng-template #body let-plano>
                     <tr class="cursor-pointer">
                         <td>
-                            <p-tableCheckbox [value]="plano"></p-tableCheckbox>
+                            <p-tablecheckbox [value]="plano"></p-tablecheckbox>
                         </td>
                         <td *ngIf="false"><span class="p-column-title">Id</span>
                             {{plano.id}}
@@ -61,7 +61,7 @@
                         </td>
                         <td>
                             <div class="flex">
-                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="abrirDialogExcluirSelecionados()"></button>
+                                <button pButton pRipple class="p-button-rounded p-button-warn" (click)="abrirDialogExcluirSelecionados()"><i class="pi pi-trash" pButtonIcon></i></button>
                             </div>
                         </td>
                     </tr>
@@ -70,7 +70,7 @@
             </div>
         </div>
         <!-- Botão flutuante movido para fora do card para posicionamento correto -->
-        <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-success fab" (click)="novo()"></button>
+        <button pButton pRipple class="p-button-rounded p-button-success fab" (click)="novo()"><i class="pi pi-plus" pButtonIcon></i></button>
 
 
         <p-dialog [(visible)]="dialogoPlano" [style]="{width: '450px'}" [breakpoints]="{'960px':'75vw','640px':'100vw'}" [header]="planoSelecionado.id ? 'Editar Plano' : 'Novo Plano'" [modal]="true" class="p-fluid">
@@ -82,13 +82,13 @@
                 </div>
                 <div class="field col-12">
                     <label for="valor" class="font-bold text-900">Valor da Mensalidade</label>
-                    <p-inputNumber [(ngModel)]="planoSelecionado.valor" mode="currency" currency="BRL" locale="pt-BR" [ngClass]="{'ng-invalid ng-dirty' : submitted && !planoSelecionado.valor}" placeholder="R$ 0,00"></p-inputNumber>
+                    <p-inputnumber [(ngModel)]="planoSelecionado.valor" mode="currency" currency="BRL" locale="pt-BR" [ngClass]="{'ng-invalid ng-dirty' : submitted && !planoSelecionado.valor}" placeholder="R$ 0,00"></p-inputnumber>
                     <small class="p-error block" *ngIf="submitted && !planoSelecionado.valor">O valor é obrigatório.</small>
                 </div>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text p-button-secondary" (click)="dialogoPlano = false"></button>
-                <button pButton pRipple label="Salvar Plano" icon="pi pi-check" class="p-button-primary border-round-lg" (click)="salvarOuAlterar()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text p-button-secondary" (click)="dialogoPlano = false"><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>Cancelar</span></button>
+                <button pButton pRipple class="p-button-primary border-round-lg" (click)="salvarOuAlterar()"><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Salvar Plano</span></button>
             </ng-template>
         </p-dialog>
 
@@ -98,9 +98,9 @@
                 <span *ngIf="listaPlanosSelecionados.length === 1">Tem certeza que você deseja excluir o plano selecionado?</span>
                 <span *ngIf="listaPlanosSelecionados.length > 1">Tem certeza que você deseja excluir os <b>{{listaPlanosSelecionados.length}}</b> planos selecionados? Todos serão excluídos.</span>
             </div>
-            <ng-template pTemplate="footer">
-                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não" (click)="dialogoExcluirSelecionados = false"></button>
-                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim" (click)="excluirSelecionados()"></button>
+            <ng-template #footer>
+                <button pButton pRipple class="p-button-text" (click)="dialogoExcluirSelecionados = false"><i class="pi pi-times" pButtonIcon></i><span pButtonLabel>Não</span></button>
+                <button pButton pRipple class="p-button-text" (click)="excluirSelecionados()"><i class="pi pi-check" pButtonIcon></i><span pButtonLabel>Sim</span></button>
             </ng-template>
         </p-dialog>
     </div>

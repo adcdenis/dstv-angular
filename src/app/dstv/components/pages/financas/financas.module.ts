@@ -11,8 +11,8 @@ import { CardModule } from 'primeng/card';
 import { ToastModule } from 'primeng/toast';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
-import { TabViewModule } from 'primeng/tabview';
-import { DropdownModule } from 'primeng/dropdown';
+import { TabsModule } from 'primeng/tabs';
+import { SelectModule } from 'primeng/select';
 
 @NgModule({
   declarations: [
@@ -28,8 +28,8 @@ import { DropdownModule } from 'primeng/dropdown';
     ToastModule,
     TableModule,
     ButtonModule,
-    TabViewModule,
-    DropdownModule
+    TabsModule,
+    SelectModule
   ]
 })
 export class FinancasModule { }

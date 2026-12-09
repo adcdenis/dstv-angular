@@ -22,9 +22,12 @@
                                 <span class="text-primary font-medium">Planos</span> e <span class="text-primary font-medium">Servidores</span> cadastrados.
                                 Utilize este arquivo para backups ou migração de dados.
                             </p>
-                            <button pButton pRipple label="Baixar Backup (JSON)" icon="pi pi-file-export"
+                            <button pButton pRipple
                                 class="p-button-success p-button-lg w-full border-round-lg"
-                                (click)="exportarJson()" [loading]="loading"></button>
+                                (click)="exportarJson()" [loading]="loading">
+                                <i class="pi pi-file-export" pButtonIcon></i>
+                                <span pButtonLabel>Baixar Backup (JSON)</span>
+                            </button>
                         </div>
                     </div>
 
@@ -38,9 +41,9 @@
                                 Selecione um arquivo <span class="font-bold text-900">JSON</span> exportado anteriormente para restaurar os dados.
                                 O sistema identificará automaticamente registros novos e atualizações.
                             </p>
-                            <p-fileUpload mode="basic" name="file" accept="application/json" chooseLabel="Selecionar Arquivo JSON"
+                            <p-fileupload mode="basic" name="file" accept="application/json" chooseLabel="Selecionar Arquivo JSON"
                                 chooseIcon="pi pi-search" [maxFileSize]="5000000" styleClass="p-button-primary p-button-lg w-full border-round-lg"
-                                (onSelect)="importarJson($event)" [disabled]="importing"></p-fileUpload>
+                                (onSelect)="importarJson($event)" [disabled]="importing"></p-fileupload>
 
                             <div class="mt-4 surface-ground p-3 border-round-lg" *ngIf="importSummary">
                                 <span class="block text-900 font-bold mb-3 flex align-items-center gap-2">
@@ -49,7 +52,7 @@
                                 <div class="flex flex-wrap gap-2">
                                     <p-tag severity="info" icon="pi pi-list" value="Total: {{importSummary.total}}"></p-tag>
                                     <p-tag severity="success" icon="pi pi-plus" value="Novos: {{importSummary.novos}}"></p-tag>
-                                    <p-tag severity="warning" icon="pi pi-pencil" value="Atualizados: {{importSummary.editados}}"></p-tag>
+                                    <p-tag severity="warn" icon="pi pi-pencil" value="Atualizados: {{importSummary.editados}}"></p-tag>
                                     <p-tag severity="danger" icon="pi pi-times" value="Erros: {{importSummary.invalidos}}"></p-tag>
                                 </div>
                             </div>

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import {
     addDoc,
     collection,
@@ -9,69 +9,81 @@ import {
     docData,
     DocumentData,
     Firestore,
+    getDocs,
+    orderBy,
     query,
     updateDoc,
-    where} from '@angular/fire/firestore';
-import { getDocs, orderBy } from 'firebase/firestore';
+    where
+} from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { ClienteI } from '../api/dstvInterfaces';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class ClienteService {
 
     private dbCliente: CollectionReference<DocumentData>;
 
-    constructor(private firestore: Firestore) {
+    constructor(private firestore: Firestore, private injector: EnvironmentInjector) {
         this.dbCliente = collection(this.firestore, 'cliente');
     }
 
     getAll() {
-        return collectionData(this.dbCliente, { idField: 'id' }) as Observable<ClienteI[]>;
+        return runInInjectionContext(
+            this.injector,
+            () => collectionData(this.dbCliente, { idField: 'id' }) as Observable<ClienteI[]>
+        );
     }
 
     get(id: string) {
-        const clienteDocumentReference = doc(this.firestore, `cliente/${id}`);
-        return docData(clienteDocumentReference, {
-            idField: 'id',
-        }) as Observable<ClienteI>;
+        return runInInjectionContext(this.injector, () => {
+            const clienteDocumentReference = doc(this.firestore, `cliente/${id}`);
+            return docData(clienteDocumentReference, {
+                idField: 'id',
+            }) as Observable<ClienteI>;
+        });
     }
 
     create(cliente: ClienteI) {
-        return addDoc(this.dbCliente, cliente);
+        return runInInjectionContext(this.injector, () => addDoc(this.dbCliente, cliente));
     }
 
     update(cliente: ClienteI) {
-        const clienteDocumentReference = doc(
-            this.firestore,
-            `cliente/${cliente.id}`
-        );
-        return updateDoc(clienteDocumentReference, { ...cliente });
+        return runInInjectionContext(this.injector, () => {
+            const clienteDocumentReference = doc(
+                this.firestore,
+                `cliente/${cliente.id}`
+            );
+            return updateDoc(clienteDocumentReference, { ...cliente });
+        });
     }
 
     delete(id: string) {
-        const clienteDocumentReference = doc(this.firestore, `cliente/${id}`);
-        return deleteDoc(clienteDocumentReference);
-
+        return runInInjectionContext(this.injector, () => {
+            const clienteDocumentReference = doc(this.firestore, `cliente/${id}`);
+            return deleteDoc(clienteDocumentReference);
+        });
     }
 
-    getAllOrderByVencimento() : Promise<any>{
-        const q = query(this.dbCliente, orderBy("dataVencimento"));
-        return getDocs(q);
-        // const querySnapshot = await getDocs(q);
-        // querySnapshot.forEach((doc) => {
-        //     console.log(doc.id, ' => ', doc.data());
-        // });
+    getAllOrderByVencimento(): Promise<any> {
+        return runInInjectionContext(this.injector, () => {
+            const q = query(this.dbCliente, orderBy('dataVencimento'));
+            return getDocs(q);
+        });
     }
 
     getByServidor(servidorId: string) {
-        const q = query(this.dbCliente, where("servidor.id", "==", servidorId));
-        return getDocs(q);
+        return runInInjectionContext(this.injector, () => {
+            const q = query(this.dbCliente, where('servidor.id', '==', servidorId));
+            return getDocs(q);
+        });
     }
 
     getByPlano(planoId: string) {
-        const q = query(this.dbCliente, where("plano.id", "==", planoId));
-        return getDocs(q);
+        return runInInjectionContext(this.injector, () => {
+            const q = query(this.dbCliente, where('plano.id', '==', planoId));
+            return getDocs(q);
+        });
     }
 }

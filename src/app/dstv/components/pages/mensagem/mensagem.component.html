@@ -19,7 +19,7 @@
                             </h5>
                             <div class="p-fluid">
                                 <div class="field">
-                                    <textarea pInputTextarea id="corpo" class="border-round-xl p-3 font-family-monospace" rows="20"
+                                    <textarea pTextarea id="corpo" class="border-round-xl p-3 font-family-monospace" rows="20"
                                         [(ngModel)]="form.value.corpo" (ngModelChange)="form.patchValue({corpo: $event})"
                                         placeholder="Escreva sua mensagem aqui..."></textarea>
                                 </div>
@@ -27,12 +27,20 @@
                                     <span class="block text-700 font-semibold mb-2 text-sm uppercase">Tokens Dinâmicos (Clique para inserir)</span>
                                     <div class="flex flex-wrap gap-2">
                                         <button *ngFor="let t of tokens" pButton type="button" (click)="inserirToken(t.value)"
-                                            [label]="t.label" class="p-button-sm p-button-outlined border-round-lg"></button>
+                                            class="p-button-sm p-button-outlined border-round-lg">
+                                            <span pButtonLabel>{{ t.label }}</span>
+                                        </button>
                                     </div>
                                 </div>
                                 <div class="flex gap-2 mt-4">
-                                    <button pButton type="button" icon="pi pi-refresh" label="Restaurar Padrão" class="p-button-secondary border-round-lg flex-1" (click)="limpar()"></button>
-                                    <button pButton type="button" icon="pi pi-save" label="Salvar Template" class="p-button-primary border-round-lg flex-1" (click)="salvar()"></button>
+                                    <button pButton type="button" class="p-button-secondary border-round-lg flex-1" (click)="limpar()">
+                                        <i class="pi pi-refresh" pButtonIcon></i>
+                                        <span pButtonLabel>Restaurar Padrão</span>
+                                    </button>
+                                    <button pButton type="button" class="p-button-primary border-round-lg flex-1" (click)="salvar()">
+                                        <i class="pi pi-save" pButtonIcon></i>
+                                        <span pButtonLabel>Salvar Template</span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
